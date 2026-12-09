@@ -1,0 +1,49 @@
+@font-face {
+  font-family: Cover Caslon;
+  src: url("fonts/LibreCaslonText.ttf");
+}
+@font-face {
+  font-family: Cover Caslon;
+  src: url("fonts/LibreCaslonText-Italic.ttf");
+  font-style: italic;
+}
+@page { size: 125mm 190mm; margin: 0; }
+html, body { padding: 0; margin: 0; }
+body {
+  background: #19332f;
+  color: #f7edd6;
+  font: 12pt "Cover Caslon", serif;
+}
+main {
+  position: absolute;
+  left: 7mm; right: 7mm; top: 7mm; bottom: 7mm;
+  border: 0.95pt solid #c7ad7f;
+  text-align: center;
+}
+main::before {
+  content: "";
+  position: absolute;
+  top: 2.2mm; right: 2.2mm; bottom: 2.2mm; left: 2.2mm;
+  border: 0.4pt solid #b29a71;
+}
+p, h1 { margin: 0; }
+.top, .base, .by, .title {
+  position: absolute; left: 3mm; right: 3mm;
+}
+.top, .base {
+  color: #e2c99a;
+  text-transform: uppercase;
+  font-size: 6.7pt;
+  letter-spacing: 0.16em;
+}
+.top { top: 13mm; }
+.base { bottom: 13mm; }
+.title { top: 51mm; }
+.title::before, .title::after {
+  display: block; content: ""; width: 28mm; margin: 0 auto;
+  border-top: 0.65pt solid #c7ad7f;
+}
+.title::after { margin-top: 8mm; width: 15mm; }
+h1 { font-size: 32pt; line-height: 1.16; font-weight: normal; margin: 9mm 0 4mm; }
+.sub { font-size: 13pt; font-style: italic; }
+.by { top: 117mm; font-size: 10.8pt; }

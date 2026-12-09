@@ -1,0 +1,206 @@
+/* Type and paper ------------------------------------------------------------ */
+@font-face {
+  font-family: Edition Caslon;
+  src: url("fonts/LibreCaslonText.ttf");
+  font-style: normal;
+  font-weight: 400;
+}
+@font-face {
+  font-family: Edition Caslon;
+  src: url("fonts/LibreCaslonText-Italic.ttf");
+  font-style: italic;
+  font-weight: 400;
+}
+@page {
+  size: A5;
+  margin: 18mm 17mm 17mm;
+  @top-center {
+    content: string(running);
+    font: 7.5pt "Edition Caslon", serif;
+    color: #67594b;
+    letter-spacing: 0.065em;
+    vertical-align: middle;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 8pt "Edition Caslon", serif;
+    color: #54493e;
+  }
+}
+@page :left {
+  @top-center { content: "MARY  SHELLEY"; letter-spacing: 0.16em; }
+}
+@page title {
+  margin: 12mm 17mm 10.5mm;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+@page plate {
+  margin: 12mm 17mm 15mm;
+  @top-center { content: none; }
+}
+@page note {
+  margin: 15mm 17mm 17mm;
+  @top-center { content: none; }
+}
+* { box-sizing: border-box; }
+html {
+  font: 10.2pt/1.49 "Edition Caslon", Georgia, serif;
+  color: #251f1b;
+}
+body { margin: 0; }
+h1, h2 {
+  font-weight: 400;
+  line-height: 1.2;
+  hyphens: none;
+  break-after: avoid;
+}
+h1 {
+  string-set: running content();
+  margin: 7mm 0 8mm;
+  text-align: center;
+  font-size: 23pt;
+}
+h2 { font-size: 15pt; margin: 9mm 0 4mm; }
+section.level1 { break-before: page; }
+section.level1:first-child { break-before: auto; }
+p {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  orphans: 2;
+  widows: 2;
+}
+p + p { text-indent: 1.15em; }
+a { color: #703b2a; text-decoration: none; }
+blockquote {
+  font-size: 9.5pt;
+  margin: 3.5mm 1mm 2mm 7mm;
+  padding-left: 4mm;
+  border-left: 0.8pt solid #b5a389;
+  break-inside: avoid;
+}
+blockquote p { text-align: left; }
+section[id^="chapter-"] > h1::after,
+section[id^="letter-"] > h1::after {
+  content: "";
+  display: block;
+  width: 15mm;
+  border-bottom: 0.6pt solid #987b5a;
+  margin: 4.5mm auto 0;
+}
+section[id^="letter-"] > h1 + p,
+section[id^="letter-"] > h1 + p + p { text-indent: 0; }
+section[id^="letter-"] > h1 + p + p { margin: 1.5mm 0 3mm; }
+#walton-in-continuation h2 { string-set: running content(); }
+
+/* Title and plates --------------------------------------------------------- */
+#frankenstein { page: title; text-align: center; }
+#frankenstein p, #mary-shelley-at-eighteen p, #a-portrait-of-mary-shelley p,
+#about-this-text p, #illustrations-and-sources p, #contents p {
+  text-indent: 0;
+}
+#frankenstein p { text-align: center; }
+#frankenstein::before,
+#mary-shelley-at-eighteen::before,
+#a-portrait-of-mary-shelley::before, #about-this-text::before,
+#contents::before, #illustrations-and-sources::before {
+  display: block;
+  border-top: 1.1pt solid #71563c;
+  border-bottom: 0.35pt solid #b2a089;
+  color: #67513d;
+  font: 7pt/1.6 "Edition Caslon", serif;
+  letter-spacing: 0.16em;
+  padding: 1.3mm 0 1.1mm;
+  text-align: center;
+}
+#frankenstein::before { content: "AN  ILLUSTRATED  READING  EDITION"; }
+#frankenstein h1 {
+  margin: 4.8mm 0 0.5mm;
+  font-size: 34pt;
+  letter-spacing: -0.02em;
+}
+#frankenstein h1 + p { font-size: 14.2pt; }
+#frankenstein h1 + p + p {
+  font-size: 9.5pt;
+  letter-spacing: 0.045em;
+  margin: 2mm 0 4mm;
+}
+#frankenstein strong { font-weight: 400; }
+#frankenstein img { height: 93mm; width: auto; }
+#frankenstein p:has(img) + p,
+#mary-shelley-at-eighteen p:has(img) + p,
+#a-portrait-of-mary-shelley p:has(img) + p {
+  color: #544538;
+  font-size: 8.4pt;
+  line-height: 1.4;
+  text-align: center;
+  max-width: 95mm;
+  margin: 2.2mm auto 4mm;
+  hyphens: none;
+}
+#frankenstein p:last-child {
+  font-size: 8pt;
+  padding-top: 2.5mm;
+  border-top: 0.45pt solid #b2a089;
+  margin: 3.5mm auto 0;
+  width: 85mm;
+}
+#mary-shelley-at-eighteen, #a-portrait-of-mary-shelley { page: plate; }
+#mary-shelley-at-eighteen::before { content: "THE  MANUSCRIPT  ·  NOTEBOOK  A"; }
+#a-portrait-of-mary-shelley::before { content: "THE  AUTHOR  ·  PORTRAIT"; }
+#mary-shelley-at-eighteen h1, #a-portrait-of-mary-shelley h1,
+#about-this-text h1, #illustrations-and-sources h1, #contents h1 {
+  margin: 5mm 0 5mm;
+  font-size: 21pt;
+}
+#mary-shelley-at-eighteen p:has(img),
+#a-portrait-of-mary-shelley p:has(img) {
+  text-align: center;
+  margin: 4mm 0 0;
+  line-height: 0;
+}
+#mary-shelley-at-eighteen img { height: 88mm; width: auto; }
+#a-portrait-of-mary-shelley img { height: 99mm; width: auto; }
+#mary-shelley-at-eighteen p:last-child, #a-portrait-of-mary-shelley p:last-child {
+  border-top: 0.45pt solid #b2a089;
+  margin-top: 3mm;
+  padding-top: 3.5mm;
+}
+
+/* Contents and editorial material ----------------------------------------- */
+#contents, #about-this-text, #illustrations-and-sources { page: note; }
+#contents::before { content: "A  GUIDE  TO  THE  VOLUME"; }
+#about-this-text::before { content: "A  NOTE  ON  THE  EDITION"; }
+#illustrations-and-sources::before { content: "CREDITS  AND  REFERENCES"; }
+#about-this-text p, #illustrations-and-sources p { margin: 0 0 4mm; }
+#about-this-text p:has(strong) {
+  margin: 6mm 0 2mm;
+  padding-top: 4mm;
+  border-top: 0.45pt solid #b2a089;
+}
+#contents h1 { margin-bottom: 3.5mm; }
+#contents p { margin: 3mm 0 2mm; font-size: 9pt; }
+#contents ul {
+  columns: 2;
+  column-gap: 8mm;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#contents li {
+  font-size: 9.2pt;
+  line-height: 1.5;
+  margin: 0.35mm 0;
+  break-inside: avoid;
+}
+#contents ul:last-child li { font-size: 8.35pt; }
+#contents li a { display: block; color: #3d332b; }
+#contents li a::after {
+  content: leader(".") target-counter(attr(href), page);
+  color: #73614e;
+  font-variant-numeric: tabular-nums;
+}
+#source-license { font-size: 8.9pt; line-height: 1.38; }
+#source-license p { text-indent: 0; margin-bottom: 2.5mm; }
+#source-license h1 { font-size: 19pt; }
